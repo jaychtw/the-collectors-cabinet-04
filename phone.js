@@ -1,6 +1,6 @@
 'use strict';
 const sets=[
- ['StarTAC','Motorola','StarTAC','1996','StarTAC 3000/70','A short flick opens the clamshell. Pull up the antenna, dial a number and press SND to call.','翻開上蓋，拉出天線。輸入號碼後按 SND 撥號。'],
+ ['StarTAC','Motorola','StarTAC','1996','StarTAC MG2-4D11','A short flick opens the clamshell. Pull up the antenna, dial a number and press SND to call.','翻開上蓋，拉出天線。輸入號碼後按 SND 撥號。'],
  ['8110','Nokia','8110','1996','Curved slider','The curve brings the microphone closer to your mouth. Tap the keys to dial, or slide the cover open to answer a call.','滑蓋沿著機身弧線移動，讓麥克風更靠近嘴邊。按鍵撥號，或在來電時滑開接聽。'],
  ['T28','Ericsson','T28s','1999','Active flip','Press the release on the left edge. The spring opens the flip, leaving the tiny YES and NO keys within reach.','按下左側按鈕，彈簧會將翻蓋彈開，露出小巧的 YES 和 NO 按鍵。'],
  ['8810','Nokia','8810','1998','Chrome slider','A hidden antenna leaves a clean chrome silhouette. Slide the cover to uncover the number keys, then press the green handset.','內藏式天線保留了鍍鉻機身的俐落輪廓。滑開下蓋，輸入號碼後按綠色電話鍵。'],
@@ -186,8 +186,8 @@ function press(k,held=false){
  if(m.id==='9000'&&s.open){note(m,k);if(!s.open)home();display(m);return}
  if(k.startsWith('vol')){
    s.vol=Math.max(0,Math.min(5,s.vol+(k==='vol+'?1:-1)));msg(tr('Volume ','音量 ')+s.vol)
- }else if(k==='end'||(k==='clear'&&s.mode!=='idle')){hang(m);s.missed=0}
- else if(k==='send'||k==='quick'||(k==='menu'&&s.digits&&m.id!=='StarTAC'))call(m);
+ }else if(k==='end'||k==='quick'||(k==='clear'&&s.mode!=='idle')){hang(m);s.missed=0}
+ else if(k==='send'||(k==='menu'&&s.digits&&m.id!=='StarTAC'))call(m);
  else if(k==='store'&&s.mode==='idle'){if(s.digits){s.stored=s.digits;msg(tr('Number stored','已記下號碼'))}else msg(tr('Enter a number first','請先輸入號碼'))}
  else if(k==='recall'&&s.mode==='idle'){s.menu=0;s.digits=s.stored||'';if(!s.digits)msg(tr('Memory empty','尚未儲存號碼'))}
  else if(k==='clear'||k==='erase'){

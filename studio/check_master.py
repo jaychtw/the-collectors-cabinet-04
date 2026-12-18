@@ -26,3 +26,43 @@ for model,motions in expected.items():
         assert ob.matrix_local != closed[i], ob.name
     print(model, len(keys), 'keys,', len(parts), 'animated assemblies')
 print('Master verified')
+
+# Test physical occlusion independently of camera framing and UI state.
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+
+def tree(ob):
+    mesh=ob.data
+    return BVHTree.FromPolygons([ob.matrix_world @ v.co for v in mesh.vertices],
+                                [p.vertices[:] for p in mesh.polygons])
+
+def closure(model, shell, outside, total):
+    objs=bpy.data.collections[model].objects
+    keys=[o for o in objs if 'key' in o and o['key'] not in outside]
+    assert len(keys)==total
+    front=Vector((0,0,1))
+    directions=[front]+[Vector(v).normalized() for v in
+                       [(.62,0,1),(-.62,0,1),(0,.35,1),(0,-.35,1)]]
+    scene.frame_set(1)
+    cover=tree(objs[shell])
+    for ob in keys:
+        points=[ob.matrix_world@v.co for v in ob.data.vertices if v.co.z>=0]
+        for direction in directions:
+            misses=[p for p in points if cover.ray_cast(p,direction)[0] is None]
+            assert not misses,(model,ob.name,tuple(direction),len(misses))
+    scene.frame_set(42)
+    cover=tree(objs[shell])
+    for ob in keys:
+        for v in ob.data.vertices:
+            if v.co.z>=0:
+                assert cover.ray_cast(ob.matrix_world@v.co,front)[0] is None,(model,ob.name,'blocked when open')
+    # Keycaps and their wells stay fixed during the entire movement.
+    caps=[(o.name,tree(o)) for o in keys]
+    for frame in range(1,43):
+        scene.frame_set(frame)
+        cover=tree(objs[shell])
+        for name,cap in caps:
+            assert not cover.overlap(cap),(model,name,frame,'interference')
+    print(model, total,'front keys covered at five angles, unobstructed open, 42 frames clear')
+closure('StarTAC','Earpiece lid',{'vol+','vol-'},19)
+closure('8110','Slider shell',{'power','vol+','vol-'},20)

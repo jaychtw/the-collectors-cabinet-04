@@ -98,7 +98,7 @@ function frame(m,f,a,rx,ry,rz,z=1,px=0,py=0){
  world.updateMatrixWorld(true);let bounds=new T.Box3().setFromObject(m.root),v=bounds.getCenter(new T.Vector3());
  world.position.copy(v).multiplyScalar(-1);
  // Keep framing independent of viewing direction.
- let [h,w]=({'8110':[161+32*f,62],'T28':[125+48*f,65],'StarTAC':[115+42*f+7*a+40*a*(1-f),71],'8810':[110+36*f,53],'9000':[220-48*f+52*Math.sin(PI*f),86+((camera.aspect<1?181:234)-86)*f+48*Math.sin(PI*f)]})[m.id];
+ let [h,w]=({'8110':[161+56*f,62],'T28':[125+48*f,65],'StarTAC':[115+50*f+5*a+42*a*(1-f),71],'8810':[110+36*f,53],'9000':[220-48*f+52*Math.sin(PI*f),86+((camera.aspect<1?181:234)-86)*f+48*Math.sin(PI*f)]})[m.id];
  let span=Math.max(h,w/camera.aspect)*1.19/z;
  if(keyFocus && m===current){
     let faces=new T.Box3().setFromObject(m.keys['*']);

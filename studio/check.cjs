@@ -21,6 +21,22 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),{pat
  for(const i of [1,0,2,3,4]){
    await page.locator('nav button').nth(i).click();await pause();
    let id=await page.evaluate(()=>current.id);console.log('Testing',id);
+   if(id==='StarTAC'||id==='8110'){
+     for(const closed of [true,false]){
+       await page.click('#open');await pause();
+       const report=await page.evaluate(closed=>{
+         const r=canvas.getBoundingClientRect();
+         const keys=Object.keys(current.keys).filter(k=>!k.startsWith('vol')&&!(current.id==='8110'&&k==='power'));
+         const missed=keys.filter(k=>{
+           const v=current.keys[k].localToWorld(new THREE.Vector3(0,0,.55)).project(camera);
+           const target=hit({clientX:r.x+r.width*(1+v.x)/2,clientY:r.y+r.height*(1-v.y)/2});
+           return target!==(closed?'flip':k);
+         });
+         return {count:keys.length,missed};
+       },closed);
+       assert.deepEqual(report,{count:id==='StarTAC'?19:20,missed:[]},id+(closed?' closed':' open'));
+     }
+   }
    let checks=await page.evaluate(()=>Array.from('123456789*0#',k=>{
      const obj=current.keys[k],v=obj.localToWorld(new THREE.Vector3(0,0,.55)).project(camera),r=canvas.getBoundingClientRect();
      return hit({clientX:r.x+r.width*(1+v.x)/2,clientY:r.y+r.height*(1-v.y)/2})

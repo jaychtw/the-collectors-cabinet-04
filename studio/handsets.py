@@ -209,18 +209,19 @@ def screw(x,y,z,par=None):
 
 def motorola():
     begin('StarTAC')
-    # 3000/70 face. The earpiece ends short of the chin when the phone is folded.
+    # MG2-4D11 sheet. Size the lid from the hinge axis to the chin.
     skin('Rear casing','vulcan',0,0,-3.38,51.6,94,6.1,6,2.4,bottom=3.6,taper=.005)
     skin('Perimeter joint','hole',0,0,-.28,51.15,93.65,1.24,6,.55,bottom=3.6)
     skin('Key deck','ebony',0,0,1.12,51.78,93.55,3.58,6,1.5,bottom=3.6)
     skin('Battery recess','hole',0,-3,-6.36,44.2,67.4,1,3.7,.44)
     skin('Stepped pack','carbon',0,-3,-7.71,43,66.2,3.78,3.44,1.74,camber=-.49)
-    for i in range(8):
-        slab('Pack rib','vulcan',0,20.2-4*i-(16 if i>=4 else 0),-9.88,40.6,1.27,.62,.55,.25)
+    for i in range(5):
+        slab('Pack rib','vulcan',0,-10.3-3.46*i,-9.98,40.6,1.27,.62,.55,.25)
     slab('Latch recess','shadow',0,32,-6.55,12.5,7,.71,1.3,.31)
     slab('Battery catch','carbon',0,32,-7,10.4,3.41,1.4,1,.55)
-    badge=put('Rear stamp',loc=(0,-5,-10.22),rot=(0,pi,0))
-    printmark(badge,'StarTAC',0,0,0,19,3.9,'151517')
+    badge=put('Rear stamp',loc=(0,12.5,-10.16),rot=(0,pi,0))
+    slab('Battery badge','vulcan',0,0,0,28.7,8,.58,1.6,.25,badge)
+    printmark(badge,'StarTAC',0,0,.32,18.9,3.19,'d4bd8f','brand')
     for i in (-1,1):
         for yy in (-38.5,36):screw(22*i,yy,-6.47)
         slab('Charger','copper',9.8*i,-43.5,-6.41,2.28,2.65,.34,.32,.13)
@@ -234,28 +235,37 @@ def motorola():
                             [('recall','RCL','eeeae4'),('store','STO','eeeae4'),('power','PWR','eeeae4')]]):
         for i,(k,t,c) in enumerate(row):key(k,(i-(len(row)-1)/2)*10,-30.55-6.16*j,3.01,8.79,5.02,t,'vulcan',c,roundness=.49,small=True)
     drum('Mic','hole',-13.7,-41,2.96,.61,.23,axis='z')
-    lid=hinge(40.36,5.52,55,4.1,-2.948,'vulcan')
-    lid=put('Offset moulding',loc=(-2.7,0,0),parent=lid)
-    # Lid has a hollow oval acoustic bowl, rather than a raised grille.
+    hinge_y=40.36
+    reach=hinge_y+46.79
+    lid=hinge(hinge_y,6.25,55,4.1,-2.445,'vulcan')
+    lid=put('Full length flip',loc=(-.62,0,0),parent=lid)
+    ear=reach-18.45
     def scoop(a,c):
-        rho=(a/20.1)**2+((c+17.4)/11.9)**2
-        return 1.94*max(0,1-rho)**1.52
-    skin('Earpiece lid','ebony',0,-34.1,1.02,45.6,68.4,4.04,9.8,1.6,lid,
-         bottom=4.65,dish=lambda a,c:scoop(a,c-34.1),detail=46)
+        rho=(a/21.6)**2+((c+ear)/12.7)**2
+        return 1.92*max(0,1-rho)**1.52
+    # Recess only the inner surface. Keep the outside of the flip smooth.
+    leaf=skin('Earpiece lid','ebony',0,-reach/2,1.02,50.36,reach,4.04,8.65,1.66,lid,
+              bottom=3.82,top=1.65,detail=56)
+    for v in leaf.data.vertices:
+        if v.co.z<0:v.co.z+=scoop(v.co.x,v.co.y-reach/2)
+    for i in (-1,1):
+        skin('Flip edge','carbon',i*24.21,-42.2,-.85,1.73,69,2.68,.8,.67,lid,detail=10)
+    slab('Chin catch','vulcan',0,-85.23,-1.61,8.6,1.97,2.74,.87,.41,lid)
+    slab('Catch seat','shadow',-.62,-44.88,2.94,9.24,2.52,.28,1.14,.12)
     inside=put('Listening face',loc=(0,0,-1.04),rot=(pi,0,0),parent=lid)
-    skin('Bowl liner','ebony',0,51.5,.01,40.72,24.2,.17,12,.06,inside,
-         dish=lambda a,c:-scoop(a,-c-51.5),detail=40)
+    skin('Bowl liner','carbon',0,ear,.015,43.53,25.8,.18,12.8,.07,inside,
+         dish=lambda a,c:-scoop(a,-c-ear),detail=44)
     for j in range(-2,3):
-        for i in range(5-abs(j)):
-            X=(i-(4-abs(j))/2)*3.2;Y=48.45+j*1.96
-            drum('Bore','hole',X,Y,.14-scoop(X,-Y),.69,.34,inside,'z')
-    for i in [-1,1]:
-        for yy in [10.1,40.5]:drum('Lid plug','carbon',18.7*i,yy,.09,1.93,.48,inside,'z')
-    box('Inset plaque','vulcan',0,16.9,.18,27,7.2,.64,1.32,.3,inside)
-    printmark(inside,'StarTAC',0,16.9,.54,18.4,3.13,'decca0','brand')
-    printmark(inside,'Ⓜ',0,8.1,.21,5,5,'888784')
-    drum('Batwing medallion','vulcan',0,-36,3,6.7,.62,lid,'z')
-    printmark(lid,'Ⓜ',0,-36,3.35,11.1,11.1,'b7b9b5')
+        for i in range(6-abs(j)):
+            X=(i-(5-abs(j))/2)*3.17;Y=ear-2.8+j*1.95
+            drum('Bore','hole',X,Y,.14-scoop(X,-Y),.67,.34,inside,'z')
+    box('Inset plaque','vulcan',0,42.9,.18,26.9,7.3,.64,1.58,.29,inside)
+    printmark(inside,'StarTAC',0,42.9,.54,18.4,3.13,'decca0','brand')
+    box('Maker plaque','vulcan',0,18.3,.14,34.55,8.7,.5,1.54,.22,inside)
+    printmark(inside,'Ⓜ',-12,18.3,.45,4.93,4.93,'d7c39d')
+    printmark(inside,'MOTOROLA',3,18.3,.45,21.9,2.73,'decca0','brand')
+    drum('Batwing medallion','vulcan',0,-43.15,3,6.7,.62,lid,'z')
+    printmark(lid,'Ⓜ',0,-43.15,3.35,11.1,11.1,'b7b9b5')
     box('Status lamp','green',-16,-14,3.12,3.2,1.7,.53,.75,.19,lid)
     side(-25.58,18,-2.4)
     drum('Aerial base','vulcan',23.87,44,-2.12,3.59,7.8)
@@ -265,7 +275,9 @@ def motorola():
     drum('Stop collar','carbon',23.87,66.29,-2.12,2.6,1.77,rod)
 
 def banana():
-    begin('8110',292)
+    radius=347.0
+    travel=56.0
+    begin('8110',radius)
     for title,mat,z,d,w,b in [('Back shell','vulcan',-5,9,47.58,3.93),('Parting line','hole',-.8,2.15,47.3,.8),('Housing','ebony',2.49,5.42,47.84,2.14)]:
         skin(title,mat,0,0,z,w,141,d,6,b,curve=True,top=4.65,bottom=1.34)
     back(40.7,102,-9.06,cy=-10,mat='carbon')
@@ -275,11 +287,11 @@ def banana():
     panel=put('Faceplate',loc=(0,Y,Z),rot=(A,0,0))
     skin('Acoustic surround','ebony',0,1.9,.04,42.67,45.2,1.72,7,.73,panel,top=4.23,bottom=.68,waist=.026)
     for j in range(2):
-        for i in range(4):
-            slab('Sound slot','hole',(i-1.5)*2.71,20.34+j*1.8,1.24,1.89,1.04,.35,.51,.15,panel)
-    skin('Graphite escutcheon','trim',0,-2.84,1.11,41,37.09,1.43,6.2,.61,panel,top=3.48,bottom=.71,waist=.035)
+        for i in (-1,0,1):
+            slab('Sound slot','hole',i*3.3,20.34+j*2.1,1.09,1.39,1.39,.35,.68,.15,panel)
+    skin('Satin escutcheon','nickel',0,-2.84,1.11,41,37.09,1.43,6.2,.61,panel,top=3.48,bottom=.71,waist=.035)
     skin('Dark lens','glass',0,-6.53,1.78,36.5,27.55,1.07,4,.47,panel,top=1.4,bottom=1,waist=.023)
-    printmark(panel,'NOKIA',0,10.93,1.94,15.71,2.93,'ece9df','brand')
+    printmark(panel,'NOKIA',0,10.93,1.94,15.71,2.93,'151617','brand')
     # Local frame on the tangential panel
     global R
     saved=R;R=0
@@ -288,20 +300,25 @@ def banana():
     skin('Dial pad','carbon',0,-18.9,5.58,43,64.2,1.55,4,.64,curve=True)
     for i in [-1,1]:
         skin('Slider track','trim',i*21.45,-28,5.61,1.06,75,.9,.45,.32,curve=True,detail=8)
-        key('menu' if i<0 else 'clear',i*13.89,7.59,6.55,10.64,4.85,'━','ebony','79b2d3',tilt=.31*i,shape=.48*i)
+        key('menu' if i<0 else 'clear',i*13.89,6.39,6.55,10.64,4.85,'━','ebony','79b2d3',tilt=.31*i,shape=.48*i)
         key('send' if i<0 else 'end',i*7.16,-5.73,6.57,10.93,5.08,'call' if i<0 else 'hang','ebony','77cfac' if i<0 else 'ea7564',tilt=-i*.06,shape=.39*i)
-    key('up',0,6.67,6.58,10.1,5.29,'▲','ebony')
+    key('up',0,6.02,6.58,10.1,5.29,'▲','ebony')
     key('down',0,.26,6.58,10.1,5.29,'▼','ebony')
-    key('quick',-16,.21,6.57,6.17,5.69,'call','ebony','7bbdae',roundness=.5)
-    key('erase',16,.21,6.57,6.17,5.69,'C','ebony')
+    key('quick',16,.21,6.57,6.17,5.69,'hang','ebony','da7674',roundness=.5)
+    key('erase',-16,.21,6.57,6.17,5.69,'C','ebony')
     keypad(-13.75,7.39,13.34,6.53,11.68,5.43,'ebony',tilt=.018,r=.29)
-    pivot=put('Curved rail',motion=['arc',292,32.6],loc=(0,0,292))
-    cv=put('Moving microphone',parent=pivot,loc=(0,0,-292))
-    skin('Slider shell','carbon',0,-40.19,9.92,48,60.76,3.74,4.13,1.45,cv,top=-1.45,bottom=1.46,camber=.5,curve=True)
-    for i in [-1,1]:skin('Hooked return','ebony',i*22.79,-38.82,6.34,2.38,55,6.44,1.12,1.02,cv,curve=True,detail=10)
-    skin('Thumb surround','vulcan',0,-15.91,12.3,24,11.56,.44,2.52,.21,cv,taper=.16,curve=True)
-    skin('Thumb island','carbon',0,-15.94,12.52,23.1,10.82,.4,2.28,.17,cv,taper=.16,curve=True)
-    mark('NOKIA',0,-15.46,12.8,14.7,2.86,'d5d7d4','brand',cv)
+    pivot=put('Curved rail',motion=['arc',radius,travel],loc=(0,0,radius))
+    cv=put('Moving microphone',parent=pivot,loc=(0,0,-radius))
+    # The top edge lands immediately below the faceplate. The returns travel
+    # concentrically with the shell and leave clearance for the soft keys.
+    lip,chin=12.58,-70.5
+    skin('Slider shell','carbon',0,(lip+chin)/2,9.92,48,lip-chin,3.74,2.7,1.15,cv,
+         top=-.42,bottom=1.46,camber=.5,curve=True,detail=36)
+    for i in (-1,1):
+        skin('Hooked return','ebony',i*22.79,-28.82,6.34,2.38,78.75,6.44,1.12,1.02,cv,curve=True,detail=12)
+    for j,width in enumerate((9.4,7.7)):
+        skin('Thumb ridge','trim',0,6.54-2.35*j,12.43,width,.91,.74,.44,.31,cv,
+             top=-.45,bottom=.45,curve=True,detail=10)
     grill(0,-63.3,12.38,3,3.82,1.44,1.44,cv)
     drum('Socket','vulcan',16.7,68,4.7,4.59,6.3)
     drum('Helical aerial','ebony',16.7,78,4.7,4.35,18.53,end=3.66)
@@ -456,6 +473,7 @@ def communicator():
     drum('Collar','carbon',4,0,0,5.56,9,stalk,'x')
     drum('Aerial','vulcan',21.8,0,0,5.17,27.65,stalk,'x',3.36)
     for j in (9,12):drum('Band','ebony',j,0,0,5.23,.86,stalk,'x')
+material('nickel','b6af9d',.42,.32)
 material('steel','525d6d',.37,.28)
 material('graphite','424449',.42,.07)
 material('ir','32171d',.16,.32)

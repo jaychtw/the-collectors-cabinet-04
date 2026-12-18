@@ -10,13 +10,13 @@ The supplied three-view master sheets guide the shapes, mechanisms, markings and
 
 | Model | Body target | Details to inspect |
 | --- | --- | --- |
-| Motorola StarTAC 3000/70 | 94 × 55 × 19 closed, 154 open | Offset earpiece bowl, seven function keys below the dial pad, stepped pack, extendable mast |
-| Nokia 8110 | 141 × 48 × 25 body | Bowed guide rails, two-tone escutcheon, finger recess, three microphone ports |
+| Motorola StarTAC MG2-4D11 | 94 × 55 × 19 closed, 154 open | Full-length clamshell, recessed earpiece, twin inner badges, stepped battery and extendable mast |
+| Nokia 8110 | 141 × 48 × 25 body | Full keypad enclosure, twin thumb ridges, satin bezel and three microphone ports |
 | Ericsson T28s | 97 × 50 × 15 closed, 142 open | Left-hand fin and release, diagonal acoustic slots, compact YES / NO array, curved flip lip |
 | Nokia 8810 | 107 × 46 × 18 closed, about 140 open | Twin receiver ports, shaped chrome slider, silver keycaps, IR window and flush battery hatch |
 | Nokia 9000 Communicator | 173 × 64 × 38 body | Swivelling aerial, telephone underneath the keyboard, long hinge, inner application keys and LCD |
 
-The 8110 drawing labels the open view 141 mm, while the illustrated width and length ratio suggests a longer extended body. This study uses 141 mm for the closed body with 32.6 mm of travel along the arc. The 9000 sheet leaves its length unspecified, so this version retains the earlier 173 mm target. Normalized key legends replace unreadable lettering. The display software, logos, tones and internals are interpretations. This exhibit does not reproduce calibrated parts or original firmware.
+The corrected 8110 sheet specifies 141 mm closed and about 195 mm open. The cover rotates around a 347 mm radius, with 56 mm of travel along the arc. Only the display and receiver remain above the cover on the front. The 9000 sheet leaves its length unspecified, so this version retains the earlier 173 mm target. Normalized key legends replace unreadable lettering. The display software, logos, tones and internals are interpretations. This exhibit does not reproduce calibrated parts or original firmware.
 
 ## Handling
 

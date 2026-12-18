@@ -25,7 +25,7 @@ function controls(){
  $('#serial').textContent=tr('No. 0','藏品 0')+(selected+1)+' / 05';
  const [id,make,model,year,detail,en,tw]=sets[selected];
  $('#year').textContent=year;$('#maker').textContent=make;$('#model').textContent=model;
- $('#detail').textContent=tr(detail,['StarTAC 3000/70','弧形滑蓋','彈簧翻蓋','鍍鉻滑蓋','個人通訊器'][selected]);
+ $('#detail').textContent=tr(detail,['StarTAC MG2-4D11','弧形滑蓋','彈簧翻蓋','鍍鉻滑蓋','個人通訊器'][selected]);
  $('#story').textContent=tr(en,tw);
  const slide=id==='8110'||id==='8810';
  let action=slide?tr(open?'Slide closed':'Slide open',open?'闔上滑蓋':'滑開下蓋'):tr(open?'Close flip':'Flip open',open?'合上翻蓋':'打開翻蓋');
